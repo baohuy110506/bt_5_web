@@ -43,7 +43,8 @@ public class AuthController {
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             session.setAttribute("currentUser", user);
-            if ("ADMIN".equalsIgnoreCase(user.getRole())) {
+            String roleName = (user.getRole() != null) ? user.getRole().getName() : "";
+            if ("ADMIN".equalsIgnoreCase(roleName)) {
                 return "redirect:/admin/categories/searchpaginated";
             }
             return "redirect:/";

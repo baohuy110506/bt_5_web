@@ -21,7 +21,7 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<c:url value='/'/>">Trang chủ</a>
                 </li>
-                <c:if test="${sessionScope.currentUser != null && sessionScope.currentUser.role == 'ADMIN'}">
+                <c:if test="${sessionScope.currentUser != null && sessionScope.currentUser.role.name == 'ADMIN'}">
                     <li class="nav-item">
                         <a class="nav-link" href="<c:url value='/admin/categories/searchpaginated'/>">Quản lý danh mục</a>
                     </li>
@@ -32,7 +32,7 @@
                     <c:when test="${sessionScope.currentUser != null}">
                         <li class="nav-item me-3 text-white">
                             Xin chào, <strong>${sessionScope.currentUser.fullName}</strong>
-                            <span class="badge bg-light text-primary ms-1">${sessionScope.currentUser.role}</span>
+                            <span class="badge bg-light text-primary ms-1">${sessionScope.currentUser.role.name}</span>
                         </li>
                         <li class="nav-item">
                             <form action="<c:url value='/logout'/>" method="post" class="d-inline">

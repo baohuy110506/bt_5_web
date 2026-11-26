@@ -18,7 +18,6 @@ public class CustomSiteMeshFilter extends ConfigurableSiteMeshFilter {
                 .addExcludedPath("/register/*")
                 .addExcludedPath("/alogin*")
                 .addExcludedPath("/alogin/*")
-                .addExcludedPath("/api/**")
-                .addExcludedPath("/h2-console/**");
+                .addExcludedPath("/api/**");
     }
 }

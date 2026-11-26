@@ -21,7 +21,8 @@ public class AuthInterceptor implements HandlerInterceptor {
         }
 
         String uri = request.getRequestURI();
-        if (uri.startsWith(request.getContextPath() + "/admin") && !"ADMIN".equalsIgnoreCase(currentUser.getRole())) {
+        String roleName = (currentUser.getRole() != null) ? currentUser.getRole().getName() : "";
+        if (uri.startsWith(request.getContextPath() + "/admin") && !"ADMIN".equalsIgnoreCase(roleName)) {
             response.sendRedirect(request.getContextPath() + "/?error=access_denied");
             return false;
         }

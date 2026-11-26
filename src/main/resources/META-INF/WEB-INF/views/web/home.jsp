@@ -20,7 +20,7 @@
                     (<code>${sessionScope.currentUser.username}</code> - ${sessionScope.currentUser.email}).
                 </p>
                 <div class="d-flex gap-2 mt-3">
-                    <c:if test="${sessionScope.currentUser.role == 'ADMIN'}">
+                    <c:if test="${sessionScope.currentUser.role.name == 'ADMIN'}">
                         <a href="<c:url value='/admin/categories/searchpaginated'/>" class="btn btn-primary">
                             Quản lý danh mục
                         </a>
