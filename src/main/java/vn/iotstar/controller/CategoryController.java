@@ -27,21 +27,20 @@ public class CategoryController {
         this.categoryService = categoryService;
     }
 
-    @RequestMapping("/searchpaginated")
+    @RequestMapping({"", "/searchpaginated"})
     public String search(ModelMap model,
                          @RequestParam(name = "name", required = false) String name,
                          @RequestParam("page") Optional<Integer> page,
                          @RequestParam("size") Optional<Integer> size) {
-        int count = (int) categoryService.count();
-        int currentPage = page.orElse(1);
-        int pageSize = size.orElse(3);
+        int currentPage = Math.max(1, page.orElse(1));
+        int pageSize = Math.max(1, size.orElse(5));
 
         Pageable pageable = PageRequest.of(currentPage - 1, pageSize, Sort.by("name"));
         Page<Category> resultPage;
 
         if (StringUtils.hasText(name)) {
-            resultPage = categoryService.findByNameContaining(name, pageable);
-            model.addAttribute("name", name);
+            resultPage = categoryService.findByNameContaining(name.trim(), pageable);
+            model.addAttribute("name", name.trim());
         } else {
             resultPage = categoryService.findAll(pageable);
         }
@@ -50,13 +49,6 @@ public class CategoryController {
         if (totalPages > 0) {
             int start = Math.max(1, currentPage - 2);
             int end = Math.min(currentPage + 2, totalPages);
-            if (totalPages > count) {
-                if (end == totalPages) {
-                    start = end - count;
-                } else if (start == 1) {
-                    end = start + count;
-                }
-            }
             List<Integer> pageNumbers = IntStream.rangeClosed(start, end)
                     .boxed()
                     .collect(Collectors.toList());
@@ -80,12 +72,23 @@ public class CategoryController {
             model.addAttribute("category", opt.get());
             return "admin/category/addOrEdit";
         }
-        redirectAttributes.addFlashAttribute("message", "Không tìm thấy danh mục!");
+        redirectAttributes.addFlashAttribute("error", "Không tìm thấy danh mục!");
         return "redirect:/admin/categories/searchpaginated";
     }
 
     @PostMapping("/saveOrUpdate")
-    public String saveOrUpdate(@ModelAttribute("category") Category category, RedirectAttributes redirectAttributes) {
+    public String saveOrUpdate(@ModelAttribute("category") Category category,
+                               ModelMap model,
+                               RedirectAttributes redirectAttributes) {
+        if (!StringUtils.hasText(category.getName())) {
+            model.addAttribute("error", "Tên danh mục không được để trống!");
+            model.addAttribute("category", category);
+            return "admin/category/addOrEdit";
+        }
+        category.setName(category.getName().trim());
+        if (category.getImages() != null) {
+            category.setImages(category.getImages().trim());
+        }
         categoryService.save(category);
         redirectAttributes.addFlashAttribute("message", "Lưu danh mục thành công!");
         return "redirect:/admin/categories/searchpaginated";
@@ -93,8 +96,12 @@ public class CategoryController {
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable("id") Long id, RedirectAttributes redirectAttributes) {
-        categoryService.deleteById(id);
-        redirectAttributes.addFlashAttribute("message", "Xóa danh mục thành công!");
+        if (categoryService.findById(id).isEmpty()) {
+            redirectAttributes.addFlashAttribute("error", "Không tìm thấy danh mục để xóa!");
+        } else {
+            categoryService.deleteById(id);
+            redirectAttributes.addFlashAttribute("message", "Xóa danh mục thành công!");
+        }
         return "redirect:/admin/categories/searchpaginated";
     }
 }

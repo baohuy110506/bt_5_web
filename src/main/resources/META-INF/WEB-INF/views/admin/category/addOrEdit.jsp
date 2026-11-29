@@ -9,10 +9,15 @@
 <div class="card shadow-sm border-0 col-md-6 mx-auto">
     <div class="card-body">
         <h4 class="fw-bold mb-3">${category.id != null ? 'Sửa danh mục' : 'Thêm danh mục'}</h4>
+
+        <c:if test="${not empty error}">
+            <div class="alert alert-danger py-2">${error}</div>
+        </c:if>
+
         <form action="<c:url value='/admin/categories/saveOrUpdate'/>" method="post">
             <input type="hidden" name="id" value="${category.id}"/>
             <div class="mb-3">
-                <label for="name" class="form-label">Category name</label>
+                <label for="name" class="form-label">Tên danh mục</label>
                 <input type="text" class="form-control" id="name" name="name" value="${category.name}" required/>
             </div>
             <div class="mb-3">
@@ -20,7 +25,7 @@
                 <input type="text" class="form-control" id="images" name="images" value="${category.images}"/>
             </div>
             <div class="mb-3">
-                <label for="status" class="form-label">Status</label>
+                <label for="status" class="form-label">Trạng thái</label>
                 <select class="form-select" id="status" name="status">
                     <option value="1" ${category.status == 1 ? 'selected' : ''}>Active (1)</option>
                     <option value="0" ${category.status == 0 ? 'selected' : ''}>Inactive (0)</option>

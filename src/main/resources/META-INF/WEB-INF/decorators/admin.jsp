@@ -22,6 +22,9 @@
                     <a class="nav-link" href="<c:url value='/admin/categories/searchpaginated'/>">Danh mục</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="<c:url value='/admin/users/searchpaginated'/>">Người dùng</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="<c:url value='/'/>">Trang Web</a>
                 </li>
             </ul>

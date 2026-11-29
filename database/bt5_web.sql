@@ -31,6 +31,14 @@ CREATE TABLE IF NOT EXISTS users (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 3. Bảng danh mục (categories)
+CREATE TABLE IF NOT EXISTS categories (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    images VARCHAR(255) NULL,
+    status INT NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Seed 2 role mặc định: ADMIN và USER
 INSERT INTO roles (name, description) VALUES
     ('ADMIN', 'Quản trị viên hệ thống'),
